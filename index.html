@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dark Discipline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Pirata+One&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#050507;--ink:#f0ebe3;--card:#0e0e13;--edge:#33333d;--mu:#8b8b99;--bl:#e11d48;--vi:#9333ea;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:600 18px/1.35 "Barlow Condensed",system-ui,sans-serif;background:radial-gradient(ellipse at 50% -5%,rgba(225,29,72,.28),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),var(--bg)}
+.w{max-width:700px;margin:0 auto;padding:16px}
+.top{margin-bottom:18px;text-align:center}
+.top::after{content:"";display:block;height:12px;margin-top:14px;background:linear-gradient(135deg,var(--bl) 25%,transparent 25%) -6px 0,linear-gradient(225deg,var(--bl) 25%,transparent 25%) -6px 0;background-size:12px 12px}
+h1{margin:0;font:400 38px/1.1 "Metal Mania","Pirata One",serif;letter-spacing:.04em;text-shadow:0 0 14px var(--bl),3px 3px 0 var(--vi);animation:fk 4s infinite}
+h1 span{color:var(--bl)}
+@keyframes fk{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:1}98%{opacity:.7}}
+.q{margin-top:8px;font-size:15px;color:var(--mu);letter-spacing:.12em;text-transform:uppercase}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;font:400 16px "Pirata One",serif;letter-spacing:.04em;text-transform:uppercase;padding:9px 4px;background:var(--card);color:var(--mu);border:2px solid var(--edge);cursor:pointer}
+.tabs button.on{background:var(--bl);color:#fff;border-color:var(--bl);box-shadow:0 0 16px rgba(225,29,72,.6)}
+.btn{font:400 18px "Pirata One",serif;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--bl);background:#000;color:var(--ink);padding:8px 14px;cursor:pointer}
+.btn:active{background:var(--bl);box-shadow:0 0 14px var(--bl)}
+.btn.w2{border-color:var(--edge);color:var(--mu)}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px;margin-bottom:18px;border:2px solid var(--bl);box-shadow:0 0 28px rgba(225,29,72,.35),inset 0 0 40px rgba(0,0,0,.6);background:linear-gradient(160deg,var(--hb),#000 85%);color:var(--ink)}
+.fb{position:relative;width:150px;height:200px;flex:none;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 100%,rgba(225,29,72,.35),transparent 70%),#000;border:2px solid var(--edge)}
+.hi{flex:1;min-width:140px}
+.big{font:400 76px/.9 "Metal Mania",serif;text-shadow:0 0 16px var(--bl),3px 3px 0 var(--vi)}
+.lab{letter-spacing:.2em;font-size:14px;color:var(--mu)}
+.tag{display:inline-block;background:var(--bl);color:#fff;padding:1px 12px;margin:8px 0 4px;font:400 18px "Pirata One",serif;letter-spacing:.12em;transform:rotate(-2deg)}
+.msg{font-size:16px;margin:6px 0 10px}
+.mb{height:16px;border:2px solid var(--edge);background:#000}
+.mb i{display:block;height:100%;background:linear-gradient(90deg,var(--vi),var(--bl));box-shadow:0 0 10px var(--bl);transition:width .4s}
+.ms{font-size:13px;margin-top:4px;color:var(--mu);letter-spacing:.06em}
+.fl{transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate;position:relative;z-index:1}
+.fl .in{transform-origin:50% 100%;animation:fl .8s ease-in-out infinite alternate-reverse}
+.fl.lit{filter:drop-shadow(0 0 16px #e11d48)}
+.fl.rk{filter:saturate(.5) brightness(.8);animation-duration:2s}
+.fl.cold{filter:grayscale(1);opacity:.45;animation-duration:2.6s}
+@keyframes fl{from{transform:scale(1,1) rotate(-1.5deg)}to{transform:scale(.95,1.07) rotate(1.5deg)}}
+.em{position:absolute;bottom:16px;width:7px;height:7px;background:var(--bl);box-shadow:0 0 8px var(--bl);opacity:0;animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-175px) rotate(200deg);opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{padding:10px 6px;text-align:center;background:var(--card);border:2px solid var(--edge);border-top:3px solid var(--bl)}
+.stat b{display:block;font:400 28px/1.1 "Pirata One",serif}
+.stat small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.nav b{font:400 20px "Pirata One",serif;letter-spacing:.1em;text-transform:uppercase;background:var(--card);border:2px solid var(--edge);padding:4px 12px;text-align:center}
+.seg{display:flex;gap:4px;margin:0 0 16px}
+.seg i{flex:1;height:14px;border:2px solid var(--edge);background:#000}
+.seg i.f{background:var(--c);border-color:var(--c);box-shadow:0 0 8px var(--c)}
+.win{background:var(--bl);color:#fff;padding:10px;text-align:center;font:400 20px "Pirata One",serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;box-shadow:0 0 24px var(--bl);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8) rotate(-3deg)}60%{transform:scale(1.05) rotate(1deg)}100%{transform:scale(1)}}
+.row{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;background:var(--card);color:var(--ink);border:2px solid var(--edge);border-left:6px solid var(--c);cursor:pointer;user-select:none}
+.row:active{transform:scale(.985)}
+.row.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 40%,#000),var(--card));border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
+.row.pp{animation:pop .4s}
+.ck{width:30px;height:30px;border:2px solid var(--c,var(--edge));background:#000;display:grid;place-items:center;font-size:17px;flex:none}
+.nm{flex:1;font-size:20px;letter-spacing:.04em}
+.sk{display:flex;align-items:center;gap:4px}
+.sk span{filter:hue-rotate(250deg) saturate(1.5)}
+.sk .z{opacity:.3;filter:grayscale(1)}
+.sk b{background:var(--bl);color:#fff;padding:0 8px;font:400 16px "Pirata One",serif}
+.x{border:2px solid var(--bl);background:#000;color:var(--bl);cursor:pointer;padding:0 10px;font-size:20px}
+.add{display:flex;gap:10px;margin-top:6px}
+input[type=text]{flex:1;min-width:0;padding:10px 12px;border:2px solid var(--edge);background:#000;color:var(--ink);font:600 18px "Barlow Condensed",sans-serif}
+input:focus{outline:none;border-color:var(--bl);box-shadow:0 0 10px rgba(225,29,72,.5)}
+.gl{display:inline-block;margin:6px 0 12px;padding:2px 18px 2px 12px;background:var(--bl);color:#fff;font:400 18px "Pirata One",serif;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:10px;background:var(--card);border:2px solid var(--edge);border-left:4px solid var(--vi)}
+.note span{flex:1;white-space:pre-wrap;word-break:break-word}
+.note small{color:var(--mu)}
+.em0{color:var(--mu);padding:4px 0 12px}
+.sc{overflow-x:auto;padding:0 6px 8px 0;margin-bottom:12px}
+table{border-collapse:separate;border-spacing:0;font-size:13px}
+th{min-width:26px;padding:2px;text-align:center;color:var(--mu)}
+th.t{background:var(--bl);color:#fff}
+td{padding:2px;text-align:center}
+td.h{text-align:left;white-space:nowrap;padding-right:10px;position:sticky;left:0;background:#050507;font-size:15px}
+td.c{cursor:pointer}
+td.c i{display:block;width:22px;height:22px;border:2px solid var(--edge);background:#000}
+td.c.on i{background:var(--c);border-color:var(--c);box-shadow:0 0 8px var(--c)}
+td.c.t i{outline:2px solid var(--ink);outline-offset:1px}
+td.n{padding-left:8px;color:var(--mu)}
+.score{font:400 20px "Pirata One",serif;letter-spacing:.06em;margin:0 0 12px}
+.moods{display:flex;gap:8px;margin-bottom:16px}
+.moods button{flex:1;font-size:26px;padding:6px 0;background:var(--card);border:2px solid var(--edge);cursor:pointer}
+.moods button.on{border-color:var(--bl);background:#2a0510;box-shadow:0 0 14px rgba(225,29,72,.6)}
+.quest{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:16px;border:2px dashed var(--vi);background:var(--card);cursor:pointer}
+.quest.on{background:#1d0a33;border-style:solid;box-shadow:0 0 16px rgba(147,51,234,.6)}
+.quest small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,16px);grid-auto-columns:16px;gap:3px;overflow-x:auto;padding:4px 6px 12px 0}
+.heat i{border:2px solid var(--edge);background:var(--card)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.tr{padding:10px;border:2px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#000),#000);box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.tr.lk{border:2px dashed var(--edge);background:var(--card);box-shadow:none;color:var(--mu)}
+.tr b{display:block;font:400 18px "Pirata One",serif;letter-spacing:.06em}
+.tr span{font-size:14px}
+.tr em{font-style:normal;font-size:28px;display:block}
+.lvb{padding:14px;border:2px solid var(--vi);background:var(--card);box-shadow:0 0 18px rgba(147,51,234,.4);margin-bottom:18px}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.cf b{position:absolute;top:-20px;width:10px;height:14px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.cal b{text-align:center;color:var(--mu);font-size:13px;letter-spacing:.1em}
+.cal button{aspect-ratio:1;padding:0;font:600 17px "Barlow Condensed",sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--edge);cursor:pointer}
+.cal button.p{background:var(--bl);border-color:var(--bl);color:#fff;box-shadow:0 0 10px rgba(225,29,72,.6)}
+.cal button.f{border:2px dashed var(--bl);color:var(--bl)}
+.cal button.t{outline:2px solid var(--ink);outline-offset:1px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><h1>DARK <span>DISCIPLINE</span></h1><div class="q" id="q"></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+</div>
+<script>
+var KEY='discipline-v1',S=null;
+var P=['#e11d48','#a855f7','#ec4899','#94a3b8','#dc2626','#7c3aed','#be185d','#22d3ee'];
+var LV=[[0,'DEAD ASH','#1a1a22'],[1,'CANDLELIT','#2a1040'],[3,'EMBER','#3d0f24'],[7,'HELLFIRE','#5a0b18'],[14,'INFERNO','#6b0a35'],[30,'BLACK FLAME','#2e0a5c'],[60,'APOCALYPSE','#3b0764']];
+var MS=[3,7,14,30,60,100,200,365];
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var QS=['Pain is temporary. The riff is forever.','Be the storm, not the weather report.','Darkness rewards the ones who show up.','Burn quietly. Rise loudly.','Nobody is coming to save you. Good.','Turn the discipline up to eleven.','Break the chain? Never.'];
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function uid(){return Math.random().toString(36).slice(2,8)}
+if(!S||!S.habits){S={habits:['Workout','Wake up early','Deep work'].map(function(n){return{id:uid(),name:n}}),logs:{},notes:{},goals:{}}}
+if(!S.v2){['Reading','Writing','Study'].forEach(function(nm){if(!S.habits.some(function(h){return h.name.toLowerCase()===nm.toLowerCase()}))S.habits.push({id:uid(),name:nm})});S.v2=1}
+if(!S.v3){var bad=['no fap','meditation','mediation'];S.habits=S.habits.filter(function(h){var x=bad.indexOf(h.name.trim().toLowerCase())>=0;if(x)for(var d in S.logs)delete S.logs[d][h.id];return !x});S.v3=1}
+S.habits.forEach(function(h,i){h.c=P[i%P.length]});S.mood=S.mood||{};S.quest=S.quest||{};S.per=S.per||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+save();
+function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function ms(d){return ds(d).slice(0,7)}
+function pd(k){return new Date(k+'T00:00')}
+function ad(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var tab='today',cur=new Date(),mo=new Date(),edit=false,pop=null;mo.setDate(1);
+var cm=new Date();cm.setDate(1);
+function done(d,h){return !!(S.logs[d]&&S.logs[d][h])}
+function cnt(d){return S.habits.filter(function(h){return done(d,h.id)}).length}
+function need(){return Math.max(1,Math.ceil(S.habits.length*.6))}
+function qual(d){return S.habits.length>0&&cnt(d)>=need()}
+function toggle(d,h){S.logs[d]=S.logs[d]||{};if(S.logs[d][h])delete S.logs[d][h];else S.logs[d][h]=1;save()}
+function hstreak(h){var d=new Date();if(!done(ds(d),h))d=ad(d,-1);var n=0;while(done(ds(d),h)){n++;d=ad(d,-1)}return n}
+function cstreak(){var d=new Date();if(!qual(ds(d)))d=ad(d,-1);var n=0;while(qual(ds(d))){n++;d=ad(d,-1)}return n}
+function best(){var ks=Object.keys(S.logs).filter(qual),set={},b=0;ks.forEach(function(k){set[k]=1});ks.forEach(function(k){if(set[ds(ad(pd(k),-1))])return;var n=0,x=pd(k);while(set[ds(x)]){n++;x=ad(x,1)}if(n>b)b=n});return b}
+function xp(){var n=0;for(var d in S.logs)n+=Object.keys(S.logs[d]).length;return n}
+var RK=['Lost Soul','Mosher','Headbanger','Riff Lord','Dark Knight','Reaper','Metal God'];
+var QL=['Drink 3 litres of water','Night walk, headphones on','No social media till noon','Call someone who matters','Clean your lair (desk)','Take a cold shower','Plan tomorrow tonight','Stretch for 10 minutes','Play one track at full volume'];
+function pts(){return xp()*10+Object.keys(S.quest).length*25}
+function rk(){var p=pts(),l=Math.floor(Math.sqrt(p/40))+1;return{p:p,l:l,t:RK[Math.min(Math.floor((l-1)/2),6)],lo:40*(l-1)*(l-1),hi:40*l*l}}
+function boom(){var f=document.createElement('div');f.className='cf';var h='';for(var i=0;i<40;i++){h+='<b style="left:'+Math.round(Math.random()*100)+'%;background:'+P[i%P.length]+';animation-delay:'+(Math.random()*.6).toFixed(2)+'s"></b>'}f.innerHTML=h;document.body.appendChild(f);setTimeout(function(){f.remove()},3000)}
+function heat(){var t=new Date(),st=ad(t,-((t.getDay()+6)%7)-105),C=['var(--card)','#4c1d95','#7e22ce','#be123c','#ff1744'],h='',T=S.habits.length||1;for(var i=0;i<112;i++){var d=ad(st,i),k=ds(d),f=d>t?-1:cnt(k)/T,c=f<0?'transparent':C[f===0?0:f<.34?1:f<.67?2:f<1?3:4];h+='<i title="'+k+'" style="background:'+c+(f<0?';border-style:dashed;opacity:.3':'')+'"></i>'}return '<div class="heat">'+h+'</div>'}
+function wins(){
+ var R=rk(),B=best(),X=xp(),pf=Object.keys(S.logs).filter(function(d){return S.habits.length&&cnt(d)===S.habits.length}).length,nt=0,gd=0;
+ for(var d in S.notes)nt+=S.notes[d].length;
+ for(var m in S.goals)S.goals[m].forEach(function(g){if(g.done)gd++});
+ var T=[['🕯️','First Flame','1-day streak',B>=1],['🦇','Night Owl','3-day streak',B>=3],['⛓️','Bound','7-day streak',B>=7],['🗡️','Blade','14-day streak',B>=14],['💀','Skull King','30-day streak',B>=30],['🌋','Apocalypse','60-day streak',B>=60],['🖤','Perfect Night','Finish every ritual in a day',pf>=1],['🎸','Century Riff','100 check-ins',X>=100],['📜','Scribe','Write 10 notes',nt>=10],['🩸','Oathkeeper','Complete 5 monthly oaths',gd>=5]];
+ var h='<div class="lvb"><b style="font-size:22px">LV '+R.l+' · '+R.t.toUpperCase()+'</b><div class="mb" style="margin:8px 0 4px"><i style="width:'+Math.round((R.p-R.lo)/(R.hi-R.lo)*100)+'%"></i></div><div class="ms">'+R.p+' XP · next level at '+R.hi+'. Check-in +10, bonus quest +25.</div></div>';
+ h+='<div class="gl">Last 16 weeks of hellfire</div>'+heat()+'<div class="gl">Relics · '+T.filter(function(x){return x[3]}).length+'/'+T.length+'</div><div class="tg">';
+ T.forEach(function(x,i){h+='<div class="tr'+(x[3]?'':' lk')+'" style="--c:'+P[i%P.length]+'"><em>'+(x[3]?x[0]:'🔒')+'</em><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'});
+ return h+'</div>'}
+function cycle(){
+ var ks=Object.keys(S.per).sort(),st=[];
+ ks.forEach(function(k){if(!S.per[ds(ad(pd(k),-1))])st.push(k)});
+ var info=st.map(function(k,i){var n=0,x=pd(k);while(S.per[ds(x)]){n++;x=ad(x,1)}return{s:k,len:n,gap:i?Math.round((pd(k)-pd(st[i-1]))/864e5):0}});
+ var gs=info.filter(function(c){return c.gap>=15&&c.gap<=60}).map(function(c){return c.gap});
+ var avg=gs.length?Math.round(gs.reduce(function(a,b){return a+b},0)/gs.length):28;
+ var pl=info.length?Math.round(info.reduce(function(a,c){return a+c.len},0)/info.length):5;
+ var last=info.length?info[info.length-1]:null,td=new Date();td.setHours(0,0,0,0);
+ var nx=last?ad(pd(last.s),avg):null,df=nx?Math.round((nx-td)/864e5):0,fut={};
+ if(nx)for(var i=0;i<pl;i++){fut[ds(ad(nx,i))]=1;fut[ds(ad(nx,avg+i))]=1}
+ var h='<div class="lvb">';
+ if(!last)h+='<b style="font-size:22px">NO DATA YET</b><div class="ms">Tap the first day of your last period on the calendar to begin.</div>';
+ else{var big=df>0?'IN '+df+' DAY'+(df>1?'S':''):df===0?'TODAY':Math.abs(df)+' DAY'+(df<-1?'S':'')+' LATE';
+  h+='<div class="ms">NEXT PERIOD (ESTIMATE)</div><b style="font-size:32px;color:var(--bl)">'+big+'</b><div class="ms">Expected '+nx.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+' · Cycle day '+(Math.round((td-pd(last.s))/864e5)+1)+' · Avg cycle '+avg+' days'+(gs.length?'':' (default until you log 2+ periods)')+'</div>'}
+ h+='</div>';
+ var y=cm.getFullYear(),m=cm.getMonth(),N=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,tk=ds(td);
+ h+='<div class="nav"><button class="btn w2" data-a="cm" data-v="-1">‹</button><b>'+MN[m]+' '+y+'</b><button class="btn w2" data-a="cm" data-v="1">›</button></div><div class="cal">'+['M','T','W','T','F','S','S'].map(function(x){return '<b>'+x+'</b>'}).join('');
+ for(var j=0;j<off;j++)h+='<span></span>';
+ for(var i2=1;i2<=N;i2++){var k=ds(new Date(y,m,i2));h+='<button data-a="pday" data-d="'+k+'" class="'+(S.per[k]?'p':fut[k]?'f':'')+(k===tk?' t':'')+'">'+i2+'</button>'}
+ h+='</div><div class="ms" style="margin-bottom:16px">Tap a date to mark or unmark a period day. Dashed days are predictions.</div><div class="gl">Past periods</div>';
+ if(!info.length)h+='<div class="em0">Nothing logged yet.</div>';
+ info.slice(-6).reverse().forEach(function(c){h+='<div class="note"><span>'+pd(c.s).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+c.len+' day'+(c.len>1?'s':'')+(c.gap?' · cycle '+c.gap+' days':'')+'</span></div>'});
+ return h+'<div class="ms">Estimates only, not medical advice.</div>'}
+function lv(n){var r=LV[0];LV.forEach(function(x){if(n>=x[0])r=x});return r}
+function flame(n,lit,risk){
+ var s=n?Math.min(60+Math.min(n,40)*2.5,160):44,c='fl'+(n?'':' cold')+(risk?' rk':'')+(lit&&n?' lit':'');
+ return '<svg class="'+c+'" style="width:'+s+'px;height:'+Math.round(s*1.2)+'px" viewBox="0 0 100 120" stroke="#111" stroke-width="5" stroke-linejoin="round"><path fill="#581c87" d="M50 4C54 26 82 42 82 78C82 101 68 116 50 116C32 116 18 101 18 78C18 60 28 50 34 36C38 46 42 50 46 52C44 34 46 18 50 4Z"/><path class="in" fill="#e11d48" d="M50 40C54 58 72 66 72 88C72 104 62 114 50 114C38 114 28 104 28 88C28 76 36 70 40 60C44 66 46 68 48 68C46 56 47 48 50 40Z"/><path class="in" fill="#ffe4e6" d="M50 72C53 82 62 86 62 98C62 108 56 114 50 114C44 114 38 108 38 98C38 90 44 86 46 80C48 84 49 85 50 72Z"/></svg>'}
+function embers(n){var h='',k=Math.min(n,18);for(var i=0;i<k;i++){var r=Math.abs(Math.sin(i*12.9898)*43758.5453)%1;h+='<b class="em" style="left:'+(12+Math.round(r*70))+'%;animation-delay:'+(i*.37).toFixed(2)+'s;animation-duration:'+(1.8+r*1.4).toFixed(2)+'s"></b>'}return h}
+function hero(){
+ var n=cstreak(),L=lv(n),tk=ds(new Date()),lit=qual(tk),risk=n>0&&!lit,t=S.habits.length,left=Math.max(0,need()-cnt(tk));
+ var nm=MS.filter(function(m){return m>n})[0]||n+100,pm=MS.filter(function(m){return m<=n}).pop()||0,pc=Math.round((n-pm)/(nm-pm)*100);
+ var msg=!t?'Add a ritual to begin.':lit?'Tonight’s offering is made. The flame grows.':n>0?'Your flame dies tonight if you skip. Complete '+left+' more ritual'+(left>1?'s':'')+'.':'Light the first flame: complete '+need()+' rituals today.';
+ return '<div class="hero" style="--hb:'+L[2]+'"><div class="fb">'+embers(n)+flame(n,lit,risk)+'</div><div class="hi"><div class="big">'+n+'</div><div class="lab">DAYS UNBROKEN</div><div class="tag">'+L[1]+'</div><div class="msg">'+msg+'</div><div class="mb"><i style="width:'+pc+'%"></i></div><div class="ms">Next dark milestone: day '+nm+'</div></div></div>'+
+ '<div class="stats"><div class="stat"><b>'+best()+'</b><small>Longest run</small></div><div class="stat"><b>LV '+rk().l+'</b><small>'+rk().t+'</small></div><div class="stat"><b>'+cnt(tk)+'/'+t+'</b><small>Tonight</small></div></div>'}
+function today(){
+ var d=ds(cur),isT=d===ds(new Date()),t=S.habits.length,n=cnt(d);
+ var h=hero()+'<div class="nav"><button class="btn w2" data-a="day" data-v="-1">‹</button><b>'+(isT?'Tonight':cur.toLocaleDateString(undefined,{weekday:'long'}))+' · '+cur.getDate()+' '+MN[cur.getMonth()].slice(0,3)+'</b><button class="btn w2" data-a="day" data-v="1">›</button></div>';
+ h+='<div class="seg">'+S.habits.map(function(x){return '<i class="'+(done(d,x.id)?'f':'')+'" style="--c:'+x.c+'"></i>'}).join('')+'</div>';
+ if(t&&n===t)h+='<div class="win">Every ritual done. The flame feeds. 🖤</div>';
+ S.habits.forEach(function(x){var on=done(d,x.id),st=hstreak(x.id);
+  h+='<div class="row'+(on?' on':'')+(pop===x.id?' pp':'')+'" style="--c:'+x.c+'" data-a="tog" data-h="'+x.id+'"><div class="ck">'+(on?'🖤':'')+'</div><div class="nm">'+esc(x.name)+'</div>'+(edit?'<button class="x" data-a="del" data-h="'+x.id+'">×</button>':'<div class="sk">'+(st?'<span style="font-size:'+Math.round(18+Math.min(st,30)*1.1)+'px">🔥</span><b>'+st+'</b>':'<span class="z">🔥</span>')+'</div>')+'</div>'});
+ h+='<div class="add"><input type="text" id="nh" placeholder="New ritual…"><button class="btn" data-a="addh">Add</button><button class="btn w2" data-a="edit">'+(edit?'Done':'Edit')+'</button></div>';
+ var mv=S.mood[d]||0,qq=QL[(pd(d).getDate()+pd(d).getMonth()*3)%QL.length],qd=!!S.quest[d];
+ h+='<div style="margin-top:22px"><div class="gl">Dark quest of the day</div><div class="quest'+(qd?' on':'')+'" data-a="quest"><div class="ck">'+(qd?'🖤':'')+'</div><div class="nm">'+qq+'<small>+25 XP</small></div></div><div class="gl">Mood of the night</div><div class="moods">'+['💀','🥀','🌑','🖤','🤘'].map(function(e,i){return '<button data-a="mood" data-v="'+(i+1)+'" class="'+(mv===i+1?'on':'')+'">'+e+'</button>'}).join('')+'</div></div>';
+ h+='<div style="margin-top:22px"><div class="gl">Grimoire · quick notes</div>';
+ var ns=S.notes[d]||[];
+ if(!ns.length)h+='<div class="em0">Silence. Nothing written.</div>';
+ ns.forEach(function(x,i){h+='<div class="note"><span>'+esc(x.t)+' <small>'+esc(x.time)+'</small></span><button class="x" data-a="deln" data-i="'+i+'">×</button></div>'});
+ return h+'<div class="add"><input type="text" id="nn" placeholder="Scribble a dark thought…"><button class="btn" data-a="addn">Log</button></div></div>'}
+function month(){
+ var y=mo.getFullYear(),m=mo.getMonth(),N=new Date(y,m+1,0).getDate(),k=ms(mo),td=ds(new Date()),tot=0,pas=0;
+ var h='<div class="nav"><button class="btn w2" data-a="mon" data-v="-1">‹</button><b>'+MN[m]+' '+y+'</b><button class="btn w2" data-a="mon" data-v="1">›</button></div><div class="sc"><table><tr><th></th>';
+ for(var i=1;i<=N;i++)h+='<th'+(k+'-'+String(i).padStart(2,'0')===td?' class="t"':'')+'>'+i+'</th>';
+ h+='<th></th></tr>';
+ S.habits.forEach(function(x){var c=0;h+='<tr style="--c:'+x.c+'"><td class="h">'+esc(x.name)+'</td>';
+  for(var i=1;i<=N;i++){var d=k+'-'+String(i).padStart(2,'0'),on=done(d,x.id);if(on)c++;if(d<=td)pas++;h+='<td class="c'+(on?' on':'')+(d===td?' t':'')+'" data-a="cell" data-h="'+x.id+'" data-d="'+d+'"><i></i></td>'}
+  tot+=c;h+='<td class="n">'+c+'/'+N+'</td></tr>'});
+ h+='</table></div><div class="score">Month score: '+(pas?Math.round(tot/pas*100):0)+'%</div><div class="gl">Monthly oaths</div>';
+ var g=S.goals[k]||[];
+ if(!g.length)h+='<div class="em0">Swear oaths for '+MN[m]+'.</div>';
+ g.forEach(function(x){h+='<div class="row'+(x.done?' on':'')+'" style="--c:#a855f7" data-a="tg" data-g="'+x.id+'"><div class="ck">'+(x.done?'🖤':'')+'</div><div class="nm">'+esc(x.text)+'</div><button class="x" data-a="delg" data-g="'+x.id+'">×</button></div>'});
+ return h+'<div class="add"><input type="text" id="ng" placeholder="Swear an oath…"><button class="btn" data-a="addg">Add</button></div>'}
+function journal(){
+ var ks=Object.keys(S.notes).filter(function(d){return S.notes[d].length}).sort().reverse(),h='';
+ if(!ks.length)h+='<div class="em0">The grimoire is empty. Write from the Tonight tab.</div>';
+ ks.forEach(function(d){h+='<div class="gl">'+pd(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+'</div>';
+  S.notes[d].forEach(function(x){h+='<div class="note"><span>'+esc(x.t)+' <small>'+esc(x.time)+'</small></span></div>'})});
+ return h}
+function render(){
+ document.getElementById('q').textContent=QS[new Date().getDate()%QS.length];
+ document.getElementById('tabs').innerHTML=[['today','Tonight'],['month','Month'],['journal','Grimoire'],['wins','Glory'],['cycle','Cycle']].map(function(t){return '<button data-a="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
+ document.getElementById('app').innerHTML=tab==='today'?today():tab==='month'?month():tab==='wins'?wins():tab==='cycle'?cycle():journal();pop=null}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-a]');if(!el)return;var a=el.dataset.a,d=ds(cur),k=ms(mo),v;
+ if(a==='tab')tab=el.dataset.v;
+ else if(a==='day')cur=ad(cur,+el.dataset.v);
+ else if(a==='mon')mo.setMonth(mo.getMonth()+ +el.dataset.v);
+ else if(a==='tog'){toggle(d,el.dataset.h);if(done(d,el.dataset.h)){pop=el.dataset.h;if(cnt(d)===S.habits.length)boom()}}
+ else if(a==='cm')cm.setMonth(cm.getMonth()+ +el.dataset.v);
+ else if(a==='pday'){if(S.per[el.dataset.d])delete S.per[el.dataset.d];else S.per[el.dataset.d]=1;save()}
+ else if(a==='quest'){if(S.quest[d])delete S.quest[d];else{S.quest[d]=1;boom()}save()}
+ else if(a==='mood'){S.mood[d]=S.mood[d]===+el.dataset.v?0:+el.dataset.v;save()}
+ else if(a==='cell')toggle(el.dataset.d,el.dataset.h);
+ else if(a==='edit')edit=!edit;
+ else if(a==='del'){e.stopPropagation();if(confirm('Remove this habit?')){S.habits=S.habits.filter(function(h){return h.id!==el.dataset.h});save()}}
+ else if(a==='addh'){v=val('nh');if(v){S.habits.push({id:uid(),name:v,c:P[S.habits.length%P.length]});save()}}
+ else if(a==='addn'){v=val('nn');if(v){(S.notes[d]=S.notes[d]||[]).push({t:v,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});save()}}
+ else if(a==='deln'){S.notes[d].splice(+el.dataset.i,1);save()}
+ else if(a==='addg'){v=val('ng');if(v){(S.goals[k]=S.goals[k]||[]).push({id:uid(),text:v,done:false});save()}}
+ else if(a==='tg'){S.goals[k].forEach(function(x){if(x.id===el.dataset.g)x.done=!x.done});save()}
+ else if(a==='delg'){e.stopPropagation();S.goals[k]=S.goals[k].filter(function(x){return x.id!==el.dataset.g});save()}
+ render()});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var m={nh:'addh',nn:'addn',ng:'addg'}[e.target.id];if(m){var b=document.querySelector('[data-a="'+m+'"]');if(b)b.click()}});
+render();
+</script>
+</body>
+</html>
